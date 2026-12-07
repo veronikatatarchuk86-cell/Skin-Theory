@@ -1,6 +1,47 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
 
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (!reducedMotion.matches) {
+  const headings = document.querySelectorAll("h1, h2, h3");
+  headings.forEach((heading) => heading.classList.add("heading-reveal"));
+
+  const headingObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.18, rootMargin: "0px 0px -5% 0px" });
+
+  headings.forEach((heading) => {
+    if (heading.closest(".hero-copy, .education-hero, .education-article-hero, .catalog-hero, .cart-heading, .about-hero")) {
+      heading.classList.add("is-visible");
+    } else {
+      headingObserver.observe(heading);
+    }
+  });
+
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(
+      ".learn-card, .product-card, .education-card, .fact-grid article, .about-method-grid article, .about-what-grid article"
+    ).forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--card-rx", `${y * -5}deg`);
+        card.style.setProperty("--card-ry", `${x * 5}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--card-rx", "0deg");
+        card.style.setProperty("--card-ry", "0deg");
+      });
+    });
+  }
+}
+
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = mainNav.classList.toggle("is-open");

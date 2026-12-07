@@ -135,10 +135,151 @@ h1 em { color: var(--blue); font-style: normal; }
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
-  .about-hero-image { animation: none; }
+  .about-hero-image,
+  .hero-visual,
+  .catalog-grid .product-card,
+  .cart-item,
+  .cart-empty { animation: none; }
   .about-story-image img { transition: none; }
   .contact-method, .contact-card, .contact-topics { transition: none; }
   .contact-method:hover, .contact-card:hover, .contact-topics:hover { transform: none; }
+  .cart-item:hover,
+  .cart-item:hover .cart-item-image,
+  .cart-summary:hover,
+  .catalog-grid .product-card:hover,
+  .catalog-grid .product-card:hover .product-image img { transform: none; }
+}
+
+@keyframes hero-photo-enter {
+  from { opacity: .45; transform: translateX(52px) scale(1.03); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.hero-visual {
+  animation: hero-photo-enter 2s cubic-bezier(.22, 1, .36, 1) both;
+  transform-origin: right center;
+}
+
+/* Page entrance and hover motion */
+@keyframes heading-enter {
+  0% { opacity: 0; transform: translateY(30px); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.heading-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(5px);
+  will-change: transform, opacity, filter;
+}
+
+.heading-reveal.is-visible {
+  animation: heading-enter 1.15s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.learn-card,
+.product-card,
+.education-card,
+.fact-grid article,
+.about-method-grid article,
+.about-what-grid article,
+.contact-method,
+.contact-card,
+.contact-topics {
+  --card-rx: 0deg;
+  --card-ry: 0deg;
+  transition: transform .65s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .65s ease,
+              border-color .65s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .learn-card:hover,
+  .product-card:hover,
+  .education-card:hover,
+  .fact-grid article:hover,
+  .about-method-grid article:hover,
+  .about-what-grid article:hover {
+    transform: perspective(900px) translateY(-7px) rotateX(var(--card-rx)) rotateY(var(--card-ry));
+  }
+
+  .learn-card:hover,
+  .product-card:hover,
+  .education-card:hover,
+  .fact-grid article:hover,
+  .about-method-grid article:hover,
+  .about-what-grid article:hover {
+    box-shadow: 0 18px 38px rgba(22, 33, 54, .13);
+  }
+
+  .learn-card .card-image,
+  .education-card-image,
+  .article-photo-grid figure,
+  .about-values-image {
+    transition: filter .35s ease;
+  }
+
+  .learn-card:hover .card-image,
+  .education-card:hover .education-card-image,
+  .article-photo-grid figure:hover,
+  .about-values article:hover .about-values-image {
+    filter: saturate(1.08) contrast(1.02);
+  }
+
+  .learn-card .card-image {
+    background-size: cover;
+    transition: background-size .6s cubic-bezier(.22, 1, .36, 1),
+                filter .35s ease,
+                transform .38s ease;
+  }
+
+  .learn-card:hover .card-image {
+    background-size: 108%;
+  }
+
+  .education-card-image img,
+  .article-photo-grid img,
+  .about-values-image img {
+    transition: transform .55s cubic-bezier(.22, 1, .36, 1),
+                filter .35s ease;
+  }
+
+  .education-card:hover .education-card-image img,
+  .article-photo-grid figure:hover img,
+  .about-values article:hover .about-values-image img {
+    transform: scale(1.055);
+  }
+
+  .section-heading h2,
+  .education-intro h2,
+  .education-topic h2,
+  .education-card-copy h2,
+  .education-article-text h2,
+  .about-story-copy h2,
+  .about-method-heading h2,
+  .about-what-heading h2,
+  .about-cta h2,
+  .contact-card h2,
+  .contact-methods-heading h2,
+  .contact-topics h2 {
+    transition: color .25s ease, letter-spacing .35s ease;
+  }
+
+  .section-heading:hover h2,
+  .education-intro:hover h2,
+  .education-topic:hover h2,
+  .education-card:hover .education-card-copy h2,
+  .education-article-text section:hover h2,
+  .about-story:hover .about-story-copy h2,
+  .about-method-heading:hover h2,
+  .about-what-heading:hover h2,
+  .about-cta:hover h2,
+  .contact-card:hover h2,
+  .contact-methods-heading:hover h2,
+  .contact-topics:hover h2 {
+    color: #647eb0;
+    letter-spacing: -.035em;
+  }
 }
 
 .section { padding: 110px 5vw; }
@@ -408,6 +549,47 @@ h1 em { color: var(--blue); font-style: normal; }
   vertical-align: middle;
 }
 .catalog-grid .product-card { cursor: pointer; }
+@keyframes catalog-card-enter {
+  from { opacity: 0; transform: translateY(24px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.catalog-grid .product-card {
+  animation: catalog-card-enter 1.05s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.catalog-grid .product-card:nth-child(3n + 2) { animation-delay: .14s; }
+.catalog-grid .product-card:nth-child(3n) { animation-delay: .28s; }
+
+.catalog-grid .product-card.is-hidden {
+  animation: none;
+}
+
+.catalog-grid .product-image img {
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1),
+              filter .35s ease;
+}
+
+.catalog-grid .product-card:hover .product-image img {
+  transform: translateX(-50%) scale(1.075) rotate(-1deg);
+  filter: saturate(1.08) contrast(1.02);
+}
+
+.catalog-toolbar,
+.catalog-hero {
+  position: relative;
+}
+
+.catalog-filter {
+  transition: background .25s ease,
+              color .25s ease,
+              transform .25s cubic-bezier(.22, 1, .36, 1),
+              border-color .25s ease;
+}
+
+.catalog-filter:hover {
+  transform: translateY(-2px);
+}
 .product-modal {
   width: min(880px, calc(100% - 32px));
   max-height: calc(100vh - 32px);
@@ -619,6 +801,69 @@ h1 em { color: var(--blue); font-style: normal; }
   font-size: 42px;
 }
 .cart-empty p { margin: 0 0 28px; color: #707783; }
+
+.cart-empty {
+  animation: cart-row-enter .85s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes cart-row-enter {
+  from { opacity: 0; transform: translateX(-22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.cart-item {
+  animation: cart-row-enter .85s cubic-bezier(.22, 1, .36, 1) both;
+  transition: background .45s ease, padding .45s ease;
+}
+
+.cart-item:nth-child(2) { animation-delay: .12s; }
+.cart-item:nth-child(3) { animation-delay: .24s; }
+.cart-item:nth-child(4) { animation-delay: .36s; }
+
+.cart-item:hover {
+  background: rgba(237, 241, 246, .68);
+  padding-right: 18px;
+  padding-left: 18px;
+}
+
+.cart-item-image,
+.cart-summary,
+.cart-empty {
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1),
+              box-shadow .35s ease;
+}
+
+.cart-item:hover .cart-item-image {
+  transform: scale(1.035);
+}
+
+.cart-summary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(22, 33, 54, .11);
+}
+
+.cart-remove,
+.quantity-controls button,
+.checkout-button {
+  transition: color .22s ease,
+              background .22s ease,
+              transform .22s ease,
+              border-color .22s ease;
+}
+
+.quantity-controls button:hover {
+  background: var(--ink);
+  color: white;
+}
+
+.cart-remove:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.checkout-button:hover {
+  transform: translateY(-2px);
+}
 
 .education-hero {
   padding: 95px 5vw 85px;

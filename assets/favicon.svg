@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="29" fill="#f7f5ef" stroke="#162136" stroke-width="2"/>
-  <text x="30.7" y="32.3" fill="#162136" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-2" text-anchor="middle" dominant-baseline="central">ST</text>
+  <circle cx="32" cy="32" r="30" fill="#162136"/>
+  <circle cx="32" cy="32" r="24" fill="#f7f5ef"/>
+  <path d="M19 41.5c7-1.2 10.5-5.6 13-12.5 2.5-7 5.9-10.1 13-10.5-4.6 4.1-5.9 8.4-7.6 13.1C35.2 37.8 29.5 42.2 19 41.5Z" fill="#6e92dd"/>
+  <text x="32" y="35" fill="#162136" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="-1" text-anchor="middle">ST</text>
 </svg>
