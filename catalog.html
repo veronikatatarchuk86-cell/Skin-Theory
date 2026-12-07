@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="description" content="Каталог доглядових засобів Skin Theory.">
+  <title>Каталог | Skin Theory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="catalog-page">
+  <header class="site-header catalog-header">
+    <a class="brand" href="index.html" aria-label="Skin Theory, на головну">
+      <span class="brand-mark">ST</span>
+      <span>Skin Theory</span>
+    </a>
+    <nav class="main-nav" aria-label="Навігація каталогу">
+      <a href="education.html">Навчання</a>
+      <a href="about.html">Про нас</a>
+      <a href="catalog.html" aria-current="page">Магазин</a>
+      <a href="cart.html">Кошик <span class="cart-count">0</span></a>
+      <a href="contacts.html">Контакти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="catalog-hero">
+      <div>
+        <p class="eyebrow">Повний асортимент</p>
+        <h1>Каталог<br><em>догляду</em></h1>
+      </div>
+      <p>Обирайте засоби за потребою шкіри: очищення, зволоження, активи та захист.</p>
+    </section>
+
+    <div class="catalog-toolbar" aria-label="Фільтр продуктів">
+      <button class="catalog-filter is-active" type="button" data-filter="all">Усі засоби</button>
+      <button class="catalog-filter" type="button" data-filter="cleanse">Очищення</button>
+      <button class="catalog-filter" type="button" data-filter="hydrate">Зволоження</button>
+      <button class="catalog-filter" type="button" data-filter="active">Активи</button>
+      <button class="catalog-filter" type="button" data-filter="protect">Захист</button>
+    </div>
+
+    <section class="catalog-grid" aria-label="Продукти">
+      <article class="product-card" data-id="cerave-cleanser" data-category="cleanse" data-name="CeraVe Foaming Facial Cleanser" data-price="520" data-description="Делікатне піноутворююче очищення для нормальної та жирної шкіри. Допомагає видалити надлишок себуму, не порушуючи захисний бар'єр." data-image="assets/cerave-cleanser-removebg.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image">
+          <img src="assets/cerave-cleanser-removebg.png" alt="CeraVe Foaming Facial Cleanser">
+        </div>
+        <div class="product-info">
+          <div><h3>CeraVe Foaming Facial Cleanser</h3><p>Очищення · Жирна і нормальна шкіра</p></div>
+          <strong>520 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="cerave-cream" data-category="hydrate" data-name="CeraVe Moisturizing Cream" data-price="680" data-description="Насичений крем із церамидами та гіалуроновою кислотою для сухої та дуже сухої шкіри. Зміцнює бар'єр і тривалий час підтримує комфорт." data-image="assets/cerave-cream-removebg.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image">
+          <img src="assets/cerave-cream-removebg.png" alt="CeraVe Moisturizing Cream">
+        </div>
+        <div class="product-info">
+          <div><h3>CeraVe Moisturizing Cream</h3><p>Зволоження · Суха шкіра</p></div>
+          <strong>680 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="ordinary-niacinamide" data-category="active" data-name="The Ordinary Niacinamide 10% + Zinc 1%" data-price="450" data-description="Легка сироватка для жирної та комбінованої шкіри. Ніацинамід допомагає зменшити вигляд пор і надлишковий блиск." data-image="assets/the-ordinary-niacinamide.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image">
+          <img src="assets/the-ordinary-niacinamide.png" alt="The Ordinary Niacinamide">
+        </div>
+        <div class="product-info">
+          <div><h3>The Ordinary Niacinamide 10% + Zinc 1%</h3><p>Сироватка · Блиск і пори</p></div>
+          <strong>450 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="cerave-hydrating" data-category="cleanse" data-name="CeraVe Hydrating Cleanser" data-price="540" data-description="Ніжний крем-гель для сухої та чутливої шкіри. Містить церами та гіалуронову кислоту для очищення без стягнення." data-image="assets/cerave-hydrating-cleanser.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/cerave-hydrating-cleanser.png" alt="CeraVe Hydrating Cleanser"></div>
+        <div class="product-info">
+          <div><h3>CeraVe Hydrating Cleanser</h3><p>Очищення · Суха і чутлива шкіра</p></div>
+          <strong>540 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="cerave-pm" data-category="hydrate" data-name="CeraVe Facial Moisturizing Lotion PM" data-price="710" data-description="Легкий нічний лосьйон для нормальної та комбінованої шкіри. Знімає сухість і підтримує відновлення шкірного бар'єра." data-image="assets/cerave-pm-lotion.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/cerave-pm-lotion.png" alt="CeraVe Facial Moisturizing Lotion PM"></div>
+        <div class="product-info">
+          <div><h3>CeraVe Facial Moisturizing Lotion PM</h3><p>Нічний догляд · Нормальна і суха шкіра</p></div>
+          <strong>710 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="daily-spf" data-category="protect" data-name="Beauty of Joseon Relief Sun SPF50+ PA++++" data-price="620" data-description="Корейський щоденний сонцезахисний засіб SPF50+ PA++++ із рисовим екстрактом і пробіотиками. Легка кремова текстура під макіяж для всіх типів шкіри." data-image="assets/beauty-of-joseon-relief-sun.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/beauty-of-joseon-relief-sun.png" alt="Beauty of Joseon Relief Sun SPF50+ PA++++"></div>
+        <div class="product-info">
+          <div><h3>Beauty of Joseon Relief Sun SPF50+</h3><p>Корея · Сонцезахист · Усі типи шкіри</p></div>
+          <strong>620 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="ordinary-ha" data-category="active" data-name="The Ordinary Hyaluronic Acid 2% + B5" data-price="420" data-description="Зволожувальна сироватка з гіалуроновою кислотою для сухої, нормальної та зневодненої шкіри. Допомагає підтримувати пружність." data-image="assets/the-ordinary-hyaluronic-acid.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/the-ordinary-hyaluronic-acid.png" alt="The Ordinary Hyaluronic Acid 2% + B5"></div>
+        <div class="product-info">
+          <div><h3>The Ordinary Hyaluronic Acid 2% + B5</h3><p>Сироватка · Глибоке зволоження</p></div>
+          <strong>420 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="ordinary-glycolic" data-category="active" data-name="The Ordinary Glycolic Acid 7% Toning Solution" data-price="480" data-description="Кислотний тонік для нормальної та стійкої жирної шкіри. Допомагає рівномірно текстурувати шкіру та покращувати сяяння." data-image="assets/the-ordinary-glycolic-acid.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/the-ordinary-glycolic-acid.png" alt="The Ordinary Glycolic Acid 7% Toning Solution"></div>
+        <div class="product-info">
+          <div><h3>The Ordinary Glycolic Acid 7% Toning Solution</h3><p>Тонік · Рівний тон і текстура</p></div>
+          <strong>480 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="barrier-repair" data-category="hydrate" data-name="Dr.Jart+ Cicapair Intensive Soothing Repair Cream" data-price="590" data-description="Відновлювальний корейський крем із екстрактом центели для чутливої, сухої та пошкодженої шкіри. Допомагає зменшити дискомфорт і зміцнює бар'єр." data-image="assets/drjart-cicapair-cream.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/drjart-cicapair-cream.png" alt="Dr.Jart+ Cicapair Intensive Soothing Repair Cream"></div>
+        <div class="product-info">
+          <div><h3>Dr.Jart+ Cicapair Repair Cream</h3><p>Корея · Відновлення · Чутлива шкіра</p></div>
+          <strong>590 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="oil-balance" data-category="cleanse" data-name="COSRX Low pH Good Morning Gel Cleanser" data-price="560" data-description="Низько-пH очищувальний гель COSRX із чайним деревом і BHA. Дбайливо видаляє надлишок себуму з жирної та комбінованої шкіри." data-image="assets/cosrx-low-ph-cleanser.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/cosrx-low-ph-cleanser.png" alt="COSRX Low pH Good Morning Gel Cleanser"></div>
+        <div class="product-info">
+          <div><h3>COSRX Low pH Good Morning Gel Cleanser</h3><p>Корея · Очищення · Жирна шкіра</p></div>
+          <strong>560 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="normal-cream" data-category="hydrate" data-name="LANEIGE Water Bank Blue Hyaluronic Cream" data-price="640" data-description="Легкий корейський зволожувальний крем із синьою гіалуроновою кислотою для нормальної та комбінованої шкіри. Підтримує рівень вологи без важкості." data-image="assets/laneige-water-bank-cream.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/laneige-water-bank-cream.png" alt="LANEIGE Water Bank Blue Hyaluronic Cream"></div>
+        <div class="product-info">
+          <div><h3>LANEIGE Water Bank Blue Hyaluronic Cream</h3><p>Корея · Зволоження · Нормальна шкіра</p></div>
+          <strong>640 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="azelaic-serum" data-category="active" data-name="ANUA Azelaic Acid 10 Hyaluron Redness Soothing Serum" data-price="760" data-description="Корейська сироватка з азелаїновою кислотою та гіалуроном для проблемної та комбінованої шкіри. Допомагає вирівняти тон і зменшити видимість слідів." data-image="assets/anua-azelaic-acid-serum.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/anua-azelaic-acid-serum.png" alt="ANUA Azelaic Acid 10 Serum"></div>
+        <div class="product-info">
+          <div><h3>ANUA Azelaic Acid 10 Serum</h3><p>Корея · Активи · Проблемна шкіра</p></div>
+          <strong>760 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="sensitive-milk" data-category="cleanse" data-name="ROUND LAB 1025 Dokdo Cleansing Milk" data-price="510" data-description="Ніжне молочко для чутливої та сухої шкіри бренду ROUND LAB. М’яко очищує, зберігаючи комфорт і не залишаючи стягнення." data-image="assets/roundlab-dokdo-cleansing-milk.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/roundlab-dokdo-cleansing-milk.png" alt="ROUND LAB 1025 Dokdo Cleansing Milk"></div>
+        <div class="product-info">
+          <div><h3>ROUND LAB 1025 Dokdo Cleansing Milk</h3><p>Корея · Очищення · Чутлива шкіра</p></div>
+          <strong>510 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="mineral-spf" data-category="protect" data-name="SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF50+" data-price="690" data-description="Легкий корейський сонцезахисний сироватковий крем із SPF50+ PA++++ та центелою для чутливої шкіри. Забезпечує зволоження та комфортне носіння." data-image="assets/skin1004-centella-sun-serum.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/skin1004-centella-sun-serum.png" alt="SKIN1004 Centella Water-Fit Sun Serum SPF50+"></div>
+        <div class="product-info">
+          <div><h3>SKIN1004 Centella Water-Fit Sun Serum SPF50+</h3><p>Корея · Захист · Чутлива шкіра</p></div>
+          <strong>690 ₴</strong>
+        </div>
+      </article>
+
+      <article class="product-card" data-id="retinal-serum" data-category="active" data-name="Beauty of Joseon Revive Serum Ginseng + Retinal" data-price="820" data-description="Корейська регенеруюча сироватка з женьшенем і ретиналем для нормальної та комбінованої шкіри. Допомагає покращити гладкість і тон із поступовим введенням." data-image="assets/beauty-of-joseon-revive-serum.png">
+        <button class="product-favorite" type="button" aria-label="Додати до обраного">♡</button>
+        <div class="product-image"><img src="assets/beauty-of-joseon-revive-serum.png" alt="Beauty of Joseon Revive Serum Ginseng + Retinal"></div>
+        <div class="product-info">
+          <div><h3>Beauty of Joseon Revive Serum Ginseng + Retinal</h3><p>Корея · Активи · Нормальна шкіра</p></div>
+          <strong>820 ₴</strong>
+        </div>
+      </article>
+
+      <p class="catalog-empty">У цій категорії наразі немає засобів.</p>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark">ST</span><span>Skin Theory</span></a>
+      <p>Наука догляду, яку можна зрозуміти.</p>
+    </div>
+    <div class="footer-links">
+      <div><strong>Розділи</strong><a href="catalog.html">Магазин</a><a href="education.html">Навчання</a><a href="about.html">Про нас</a></div>
+      <div><a href="contacts.html"><strong>Контакти</strong></a><a href="mailto:hello@skintheory.ua">hello@skintheory.ua</a><a href="#">Instagram</a><a href="#">Telegram</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Skin Theory</span><a href="#">Privacy</a></div>
+  </footer>
+
+  <dialog class="product-modal" id="product-modal">
+    <button class="product-modal-close" type="button" aria-label="Закрити">×</button>
+    <div class="product-modal-image"></div>
+    <div class="product-modal-content">
+      <p class="eyebrow">Skin Theory</p>
+      <h2 id="product-modal-name"></h2>
+      <p id="product-modal-description"></p>
+      <strong id="product-modal-price"></strong>
+      <button class="button button-dark product-order" type="button">Замовити</button>
+    </div>
+  </dialog>
+
+  <script src="catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="description" content="Кошик покупок Skin Theory.">
+  <title>Кошик | Skin Theory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="catalog-page">
+  <header class="site-header catalog-header">
+    <a class="brand" href="index.html" aria-label="Skin Theory, на головну">
+      <span class="brand-mark">ST</span>
+      <span>Skin Theory</span>
+    </a>
+    <nav class="main-nav" aria-label="Навігація кошика">
+      <a href="catalog.html">Магазин</a>
+      <a href="cart.html" aria-current="page">Кошик <span class="cart-count">0</span></a>
+      <a href="contacts.html">Контакти</a>
+    </nav>
+  </header>
+
+  <main class="cart-page">
+    <section class="cart-heading">
+      <p class="eyebrow">Ваше замовлення</p>
+      <h1>Кошик</h1>
+    </section>
+
+    <section class="cart-layout">
+      <div class="cart-items" id="cart-items"></div>
+      <aside class="cart-summary">
+        <h2>Разом</h2>
+        <div class="cart-summary-row"><span>Товари</span><strong id="cart-items-count">0 шт.</strong></div>
+        <div class="cart-summary-row cart-total-row"><span>До сплати</span><strong id="cart-total">0 ₴</strong></div>
+        <button class="button button-dark checkout-button" type="button">Оформити замовлення</button>
+        <a class="text-link cart-back" href="catalog.html">Продовжити покупки <span>↗</span></a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark">ST</span><span>Skin Theory</span></a>
+      <p>Наука догляду, яку можна зрозуміти.</p>
+    </div>
+    <div class="footer-links">
+      <div><strong>Розділи</strong><a href="catalog.html">Магазин</a><a href="cart.html">Кошик</a></div>
+      <div><a href="contacts.html"><strong>Контакти</strong></a><a href="mailto:hello@skintheory.ua">hello@skintheory.ua</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Skin Theory</span><a href="#">Privacy</a></div>
+  </footer>
+
+  <dialog class="modal checkout-confirmation" id="checkout-confirmation" aria-labelledby="checkout-confirmation-title">
+    <p class="eyebrow">Замовлення прийнято</p>
+    <h2 id="checkout-confirmation-title">Дякуємо за замовлення!</h2>
+    <p class="modal-copy">Наш менеджер зв’яжеться з вами для підтвердження замовлення.</p>
+    <form method="dialog">
+      <button class="button button-dark" type="submit">Зрозуміло</button>
+    </form>
+  </dialog>
+
+  <script src="cart.js"></script>
+</body>
+</html>
