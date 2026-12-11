@@ -25,7 +25,7 @@ if (!reducedMotion.matches) {
 
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(
-      ".learn-card, .product-card, .education-card, .fact-grid article, .about-method-grid article, .about-what-grid article"
+      ".learn-card, .product-card, .education-card, .fact-grid article, .about-method-grid article"
     ).forEach((card) => {
       card.addEventListener("pointermove", (event) => {
         const rect = card.getBoundingClientRect();
