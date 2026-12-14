@@ -128,6 +128,76 @@ h1 em { color: var(--blue); font-style: normal; }
 }
 .ticker-track i { width: 5px; height: 5px; border: 1px solid white; border-radius: 50%; }
 
+.home-procedure-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 300px;
+  border-bottom: 1px solid var(--line);
+}
+.home-procedure-card {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  overflow: hidden;
+  color: white;
+  background-position: center;
+  background-size: cover;
+  isolation: isolate;
+  text-align: center;
+}
+.home-procedure-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(22,33,54,.46), rgba(22,33,54,.18));
+  content: "";
+  transition: background .35s ease;
+}
+.home-procedure-card:hover::before,
+.home-procedure-card:focus-visible::before {
+  background: linear-gradient(135deg, rgba(22,33,54,.28), rgba(22,33,54,.08));
+}
+.home-procedure-cosmetic {
+  background-image: url("assets/routine-photo-replacement.jpg");
+  border-right: 1px solid rgba(255,255,255,.55);
+}
+.home-procedure-medical {
+  background-image: url("assets/dermatologist-exam.webp");
+}
+.home-procedure-card > span {
+  font: 400 clamp(34px, 3.5vw, 52px)/1.05 Georgia, "Times New Roman", serif;
+  text-shadow: 0 2px 16px rgba(22,33,54,.28);
+}
+.home-procedure-card small {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.55);
+  font: 500 14px "DM Sans", sans-serif;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.home-procedure-card small b {
+  font-size: 20px;
+  font-weight: 400;
+}
+.home-procedure-card:hover small,
+.home-procedure-card:focus-visible small {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @keyframes ticker-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -149,6 +219,9 @@ h1 em { color: var(--blue); font-style: normal; }
   .cart-summary:hover,
   .catalog-grid .product-card:hover,
   .catalog-grid .product-card:hover .product-image img { transform: none; }
+  .reviews-grid,
+  .review-card { transition: none; }
+  .reviews-track { animation: none; }
 }
 
 @keyframes hero-photo-enter {
@@ -423,6 +496,605 @@ h1 em { color: var(--blue); font-style: normal; }
 .fact-answer img { width:100%; height:100%; max-height:220px; object-fit:cover; }
 .fact-grid article:hover .fact-answer,
 .fact-grid article:focus .fact-answer { opacity:1; visibility:visible; transform:translateY(0); }
+
+.reviews {
+  background: #eef3f8;
+  padding-top: 90px;
+  padding-bottom: 65px;
+  text-align: center;
+}
+.reviews-heading {
+  justify-content: center;
+  margin-bottom: 42px;
+}
+.reviews-heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+.reviews-grid {
+  max-width: none;
+  overflow: hidden;
+  margin: 0 auto;
+  text-align: left;
+}
+.reviews-track {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+  animation: reviews-scroll 55s linear infinite;
+  will-change: transform;
+}
+@keyframes reviews-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.reviews-grid:hover .reviews-track,
+.reviews-grid:focus-within .reviews-track {
+  animation-play-state: paused;
+}
+.reviews-set {
+  display: flex;
+  gap: 24px;
+  padding-right: 24px;
+}
+.review-card {
+  width: calc((100vw - 10vw - 48px) / 3);
+  max-width: 532px;
+  flex: 0 0 calc((100vw - 10vw - 48px) / 3);
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px 32px 34px;
+  background: #fff;
+  border: 1px solid rgba(22, 33, 54, 0.04);
+  box-shadow: 0 12px 30px rgba(22, 33, 54, 0.03);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(22, 33, 54, 0.09);
+}
+.review-card blockquote {
+  margin: 0;
+  max-width: 430px;
+  font: 400 clamp(18px, 1.55vw, 25px)/1.55 "DM Sans", sans-serif;
+  color: #344054;
+}
+.review-author {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 42px;
+  line-height: 1.15;
+}
+.review-author strong {
+  font: 600 20px "Manrope", sans-serif;
+}
+.review-author span {
+  margin-top: 5px;
+  color: #59616f;
+  font-size: 17px;
+  font-style: italic;
+}
+.reviews-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 48px;
+}
+.reviews-dots {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  height: 22px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.reviews-dots button {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b8c9df;
+  cursor: pointer;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.reviews-dots button.is-active {
+  background: transparent;
+  box-shadow: 0 0 0 2px #aebfff;
+  border: 3px solid #eef3f8;
+  outline: 1px solid #aebfff;
+}
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.rating-row strong {
+  font: 400 42px/1 "Manrope", sans-serif;
+  letter-spacing: -0.04em;
+}
+.rating-row span {
+  font-size: 18px;
+  color: #59616f;
+}
+.rating-stars {
+  display: flex;
+  min-height: 42px;
+  color: #e4c979;
+  font-size: 34px;
+  letter-spacing: 3px;
+  line-height: 1;
+  position: relative;
+}
+.rating-stars i {
+  font-style: normal;
+  opacity: .55;
+  margin-left: -38px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.staff-page {
+  padding: 28px 5vw 110px;
+  background: #fff;
+}
+.staff-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  margin-bottom: 26px;
+  color: #687085;
+  font-size: 15px;
+}
+.staff-breadcrumb a {
+  color: #4f83cf;
+}
+.staff-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.staff-breadcrumb > span:not([aria-hidden]) {
+  color: var(--ink);
+}
+.staff-page h1 {
+  max-width: 1180px;
+  margin: 0 0 36px;
+  font-size: clamp(42px, 4.2vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.staff-card {
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.staff-photo {
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+  margin-bottom: 24px;
+  background: #edf1f6;
+}
+.staff-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.82);
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), filter .35s ease;
+}
+.staff-card:hover .staff-photo img {
+  transform: scale(1.035);
+  filter: saturate(1);
+}
+.staff-card h2 {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 1.8vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+.staff-role {
+  min-height: 58px;
+  margin: 0 0 12px;
+  font: 500 clamp(15px, 1.25vw, 20px)/1.35 "Manrope", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.staff-role span {
+  color: var(--ink);
+  font-size: 8px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.staff-profile-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  color: #5a96e8;
+  font-size: 16px;
+}
+.staff-profile-link::before {
+  content: "●";
+  margin-right: 10px;
+  color: var(--ink);
+  font-size: 8px;
+}
+.staff-profile-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.staff-description {
+  margin: 18px 0 0;
+  color: #59616f;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.staff-profile-page {
+  min-height: 680px;
+  padding: 28px 5vw 110px;
+  background: #fff;
+}
+.staff-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(340px, .85fr) minmax(0, 1.15fr);
+  gap: 7vw;
+  align-items: start;
+  margin-top: 12px;
+}
+.staff-profile-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #edf1f6;
+}
+.staff-profile-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.staff-profile-copy .eyebrow {
+  margin: 8px 0 18px;
+  color: #647084;
+}
+.staff-profile-copy h1 {
+  max-width: 760px;
+  margin: 0 0 12px;
+  font-size: clamp(44px, 5vw, 76px);
+}
+.staff-profile-role {
+  margin: 0 0 28px;
+  color: #647084;
+  font: 600 18px "Manrope", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.staff-profile-intro {
+  max-width: 680px;
+  margin: 0 0 34px;
+  font: 500 clamp(20px, 2vw, 28px)/1.45 "Manrope", sans-serif;
+}
+.staff-profile-copy h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+.staff-profile-copy ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.staff-profile-copy li {
+  position: relative;
+  padding-left: 18px;
+  color: #59616f;
+  line-height: 1.6;
+}
+.staff-profile-copy li::before {
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
+}
+.staff-profile-bio {
+  max-width: 680px;
+  margin: 0 0 30px;
+  color: #59616f;
+  line-height: 1.75;
+}
+
+.procedure-breadcrumb {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 5vw;
+  background: #edf1f6;
+  border-bottom: 1px solid var(--line);
+  color: #687085;
+  font-size: 15px;
+}
+.procedure-breadcrumb a {
+  color: #5a96e8;
+}
+.procedure-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.procedure-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+  background: #edf1f6;
+}
+.procedure-choice-card {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  overflow: hidden;
+  color: white;
+  background-position: center;
+  background-size: cover;
+  isolation: isolate;
+  transition: flex .45s ease;
+}
+.procedure-choice-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, rgba(22,33,54,.48), rgba(22,33,54,.12));
+  content: "";
+  transition: background .35s ease;
+}
+.procedure-choice-card:hover::before {
+  background: linear-gradient(120deg, rgba(22,33,54,.28), rgba(22,33,54,.05));
+}
+.cosmetic-choice {
+  background-image: url("assets/routine-photo-replacement.jpg");
+  background-position: center 35%;
+}
+.medical-choice {
+  background-image: url("assets/dermatologist-exam.webp");
+  background-position: center 35%;
+}
+.procedure-choice-card > span {
+  font: 400 clamp(36px, 4vw, 58px)/1.08 Georgia, "Times New Roman", serif;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(22,33,54,.28);
+}
+.procedure-choice-card b {
+  position: absolute;
+  left: 35px;
+  right: 35px;
+  bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.55);
+  font: 500 15px "Manrope", sans-serif;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: .35s ease;
+}
+.procedure-choice-card b i {
+  font-style: normal;
+  font-size: 20px;
+}
+.procedure-choice-card:hover b {
+  opacity: 1;
+  transform: translateY(0);
+}
+.procedure-page {
+  padding: 70px 5vw 110px;
+  background: #fff;
+}
+.procedure-page h1 {
+  margin: 0;
+  font-size: clamp(70px, 8vw, 120px);
+  line-height: .95;
+  letter-spacing: -.06em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.procedure-subtitle {
+  margin: 24px 0 35px;
+  color: #59616f;
+  font-size: clamp(20px, 2.5vw, 32px);
+  line-height: 1.25;
+}
+.procedure-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.procedure-sidebar {
+  overflow: hidden;
+  background: #1d2a3f;
+  color: white;
+}
+.procedure-view-all,
+.procedure-category {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 0 22px;
+  background: #91b5df;
+  color: white;
+  text-align: left;
+  font: 500 14px "Manrope", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.procedure-category {
+  background: #1d2a3f;
+  line-height: 1.35;
+}
+.procedure-category.is-active {
+  background: #344153;
+  border-left: 3px solid #91b5df;
+}
+.procedure-category span {
+  margin-left: 12px;
+  font-size: 20px;
+}
+.procedure-list-nav {
+  display: grid;
+  padding: 12px 22px 18px;
+  background: #fff;
+}
+.procedure-list-nav button {
+  border: 0;
+  background: transparent;
+  padding: 7px 0;
+  color: #5a96e8;
+  text-align: left;
+  cursor: pointer;
+  font-size: 16px;
+}
+.procedure-list-nav button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.procedure-catalog-heading {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #91b5df;
+  color: white;
+  text-transform: uppercase;
+}
+.procedure-catalog-heading strong {
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+.procedure-catalog-heading span {
+  display: grid;
+  min-width: 250px;
+  height: 58px;
+  align-items: center;
+  padding: 0 18px;
+  background: #344153;
+  font-size: 15px;
+}
+.procedure-items {
+  display: grid;
+  background: #edf1f6;
+  padding: 24px;
+  gap: 24px;
+}
+.procedure-item {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 200px;
+  background: #fff;
+  scroll-margin-top: 20px;
+}
+.procedure-item img {
+  width: 100%;
+  height: 200px;
+  min-height: 200px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.procedure-item > div {
+  position: relative;
+  padding: 24px 170px 24px 28px;
+}
+.procedure-item h2 {
+  margin: 0 0 12px;
+  color: #5a96e8;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.2;
+}
+.procedure-item p {
+  margin: 0;
+  max-width: 680px;
+  color: #59616f;
+  line-height: 1.65;
+}
+.procedure-book {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  min-width: 130px;
+  height: 54px;
+  border: 0;
+  background: #91b5df;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: .25s;
+}
+.procedure-book:hover {
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+.booking-modal {
+  width: min(620px, calc(100% - 32px));
+}
+.booking-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+.booking-form label {
+  display: grid;
+  gap: 8px;
+  color: #59616f;
+  font-size: 13px;
+}
+.booking-form input {
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 14px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+.booking-form .button {
+  width: 100%;
+  margin-top: 8px;
+  border: 0;
+  cursor: pointer;
+}
+.booking-result {
+  min-height: 24px;
+  margin: 16px 0 0;
+  color: #647084;
+}
 
 .footer { background:var(--ink); color:white; min-height:330px; padding:65px 5vw 25px; display:grid; grid-template-columns:1fr 1fr; }
 .footer .brand-mark { border-color:white; }
@@ -1199,6 +1871,40 @@ h1 em { color: var(--blue); font-style: normal; }
 .article-pagination a:hover { color: var(--blue); }
 
 @media (max-width: 900px) {
+  .procedure-choice { min-height:520px; }
+  .procedure-choice-card { min-height:520px; }
+  .procedure-layout { grid-template-columns:220px minmax(0,1fr); gap:18px; }
+  .procedure-item { grid-template-columns:210px minmax(0,1fr); }
+  .procedure-item > div { padding:22px 24px 82px; }
+  .procedure-book { left:24px; right:auto; bottom:20px; }
+  .procedure-catalog-heading span { min-width:210px; }
+  .home-procedure-shortcuts { min-height:240px; }
+  .home-procedure-card { min-height:240px; }
+  .home-procedure-card > span { font-size:36px; }
+}
+
+@media (max-width: 900px) {
+  .staff-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .staff-page h1 {
+    font-size: clamp(38px, 7vw, 58px);
+  }
+  .staff-profile-layout {
+    grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
+    gap: 5vw;
+  }
+}
+
+@media (max-width: 900px) {
+  .review-card {
+    width: calc((100vw - 10vw - 24px) / 2);
+    max-width: none;
+    flex-basis: calc((100vw - 10vw - 24px) / 2);
+  }
+}
+
+@media (max-width: 900px) {
   .site-header { height:72px; }
   .menu-toggle {
     display:flex; width:42px; height:42px; border:0; background:transparent;
@@ -1242,7 +1948,55 @@ h1 em { color: var(--blue); font-style: normal; }
 }
 
 @media (max-width: 600px) {
+  .home-procedure-shortcuts { grid-template-columns:1fr; }
+  .home-procedure-card { min-height:260px; }
+  .home-procedure-cosmetic { border-right:0; border-bottom:1px solid rgba(255,255,255,.55); }
+  .home-procedure-card > span { font-size:34px; }
+  .home-procedure-card small { opacity:1; transform:none; }
+  .procedure-breadcrumb { min-height:52px; padding:0 20px; flex-wrap:wrap; gap:8px; font-size:13px; }
+  .procedure-choice { grid-template-columns:1fr; }
+  .procedure-choice-card { min-height:360px; padding:35px 20px; }
+  .procedure-choice-card > span { font-size:38px; }
+  .procedure-choice-card b { opacity:1; transform:none; }
+  .procedure-page { padding:55px 20px 75px; }
+  .procedure-page h1 { font-size:58px; }
+  .procedure-subtitle { margin:18px 0 28px; font-size:19px; }
+  .procedure-layout { grid-template-columns:1fr; }
+  .procedure-catalog-heading { padding:0 16px; }
+  .procedure-catalog-heading span { min-width:0; height:auto; background:transparent; padding:0; text-align:right; font-size:11px; }
+  .procedure-items { padding:12px; gap:12px; }
+  .procedure-item { grid-template-columns:1fr; }
+  .procedure-item img { min-height:220px; height:220px; aspect-ratio:4 / 3; object-position:center; }
+  .procedure-item > div { padding:22px 20px 82px; }
+  .procedure-book { left:20px; }
+  .staff-page { padding:20px 20px 75px; }
+  .staff-breadcrumb { min-height:52px; flex-wrap:wrap; gap:8px; font-size:13px; }
+  .staff-page h1 { margin-bottom:28px; font-size:40px; }
+  .staff-grid { grid-template-columns:1fr; gap:42px; }
+  .staff-photo { aspect-ratio:4 / 3; margin-bottom:18px; }
+  .staff-role { min-height:0; }
+  .staff-description { font-size:15px; }
+  .staff-profile-page { padding:20px 20px 75px; }
+  .staff-profile-layout { grid-template-columns:1fr; gap:32px; }
+  .staff-profile-photo { aspect-ratio:4 / 4.2; }
+  .staff-profile-copy h1 { font-size:42px; }
+  .staff-profile-role { font-size:14px; }
   .hero-copy { padding:60px 20px; min-height:450px; }
+  .reviews { padding:70px 20px 55px; }
+  .reviews-heading { margin-bottom:30px; }
+  .review-card {
+    width: calc(100vw - 40px);
+    max-width: none;
+    flex-basis: calc(100vw - 40px);
+    min-height:260px;
+    padding:32px 24px 26px;
+  }
+  .review-card blockquote { font-size:19px; }
+  .reviews-rating { margin-top:38px; }
+  .reviews-dots { gap:16px; }
+  .rating-row { gap:12px; }
+  .rating-row strong { font-size:38px; }
+  .rating-row span { font-size:16px; }
   h1 { font-size:48px; }
   .hero-actions { align-items:flex-start; flex-direction:column; gap:22px; }
   .hero-visual { min-height:430px; }

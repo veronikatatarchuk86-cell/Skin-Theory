@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Косметична дерматологія | Skin Theory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">ST</span><span>Skin Theory</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Відкрити меню"><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav"><a href="catalog.html">Магазин</a><a href="cart.html">Кошик</a><a href="education.html">Навчання</a><a href="about.html">Про нас</a><a href="staff.html">Команда</a><a href="procedures.html" aria-current="page">Запис</a><a href="contacts.html">Контакти</a></nav>
+  </header>
+
+  <main>
+    <nav class="procedure-breadcrumb" aria-label="Хлібні крихти"><a href="index.html">Головна</a><span aria-hidden="true">›</span><a href="procedures.html">Процедури</a><span aria-hidden="true">›</span><span aria-current="page">Косметична дерматологія</span></nav>
+    <section class="procedure-page">
+      <h1>Процедури</h1>
+      <p class="procedure-subtitle">Косметична дерматологія та догляд, підібраний для потреб твоєї шкіри</p>
+      <div class="procedure-layout">
+        <aside class="procedure-sidebar">
+          <button type="button" class="procedure-view-all" aria-expanded="true">− Процедури</button>
+          <a class="procedure-category is-active" href="cosmetic-procedures.html">Косметична дерматологія (10)</a>
+          <nav class="procedure-list-nav" aria-label="Косметичні процедури">
+            <button type="button" data-procedure-link="peel">Хімічний пілінг</button>
+            <button type="button" data-procedure-link="facial">Професійна чистка обличчя</button>
+            <button type="button" data-procedure-link="hydrafacial">HydraFacial</button>
+            <button type="button" data-procedure-link="laser-hair">Лазерне видалення волосся</button>
+            <button type="button" data-procedure-link="laser-resurfacing">Лазерне омолодження</button>
+            <button type="button" data-procedure-link="microneedling">Мікронидлінг</button>
+            <button type="button" data-procedure-link="prp">PRP-терапія</button>
+            <button type="button" data-procedure-link="veins">Лазер видалення судин</button>
+            <button type="button" data-procedure-link="tattoo">Лазер видалення татуювань</button>
+            <button type="button" data-procedure-link="scar">Корекція рубців</button>
+          </nav>
+          <a class="procedure-category" href="medical-procedures.html">Медична дерматологія (11) <span>+</span></a>
+        </aside>
+
+        <div class="procedure-catalog">
+          <header class="procedure-catalog-heading"><strong>10 процедур</strong><span>Косметична дерматологія</span></header>
+          <div class="procedure-items">
+            <article class="procedure-item" id="peel" data-procedure="Хімічний пілінг">
+              <img src="assets/procedure-chemical-peel.jpg" alt="Косметолог наносить хімічний пілінг на обличчя">
+              <div><h2>Хімічний пілінг</h2><p>Контрольована ексфоліація допомагає покращити тон, текстуру та вигляд шкіри. Глибина й тип пілінгу підбираються індивідуально.</p><button type="button" class="procedure-book" data-booking="Хімічний пілінг">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="facial" data-procedure="Професійна чистка обличчя">
+              <img src="assets/procedure-facial.jpg" alt="Професійна чистка обличчя фахівцем">
+              <div><h2>Професійна чистка обличчя</h2><p>М’яке очищення порожнин і верхніх шарів шкіри для зменшення закладеності та покращення рівномірності догляду.</p><button type="button" class="procedure-book" data-booking="Професійна чистка обличчя">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="hydrafacial" data-procedure="HydraFacial">
+              <img src="assets/procedure-hydrafacial.jpg" alt="HydraFacial із глибоким очищенням і зволоженням">
+              <div><h2>HydraFacial</h2><p>Багатокрокова процедура очищення, зволоження й живлення шкіри без тривалого відновлення.</p><button type="button" class="procedure-book" data-booking="HydraFacial">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="laser-hair" data-procedure="Лазерне видалення волосся">
+              <img src="assets/procedure-laser-hair.jpg" alt="Лазерне видалення волосся та догляд за гладкою шкірою">
+              <div><h2>Лазерне видалення волосся</h2><p>Сезонний курс лазерної депиляції з індивідуально підібраним режимом залежно від зони та типу шкіри.</p><button type="button" class="procedure-book" data-booking="Лазерне видалення волосся">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="laser-resurfacing" data-procedure="Лазерне омолодження">
+              <img src="assets/procedure-laser-resurfacing.jpg" alt="Лазерне омолодження текстури шкіри">
+              <div><h2>Лазерне омолодження</h2><p>Стимулює оновлення шкіри для покращення текстури, тонуса й вигляду дрібних змін пов’язаних із віком.</p><button type="button" class="procedure-book" data-booking="Лазерне омолодження">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="microneedling" data-procedure="Мікронидлінг">
+              <img src="assets/procedure-microneedling.jpg" alt="Мікронидлінг для відновлення текстури шкіри">
+              <div><h2>Мікронидлінг</h2><p>Процедура стимуляції відновлення для покращення текстури, тонусу та вигляду дрібних рубців.</p><button type="button" class="procedure-book" data-booking="Мікронидлінг">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="prp" data-procedure="PRP-терапія">
+              <img src="assets/procedure-prp.jpg" alt="PRP-терапія для відновлення шкіри">
+              <div><h2>PRP-терапія</h2><p>Використання власної плазми для підтримки відновлення шкіри та зменшення ознак виснаженості.</p><button type="button" class="procedure-book" data-booking="PRP-терапія">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="veins" data-procedure="Лазер видалення судин">
+              <img src="assets/dermatologist-skin-check.png" alt="Огляд шкіри перед лазерною корекцією судин">
+              <div><h2>Лазер видалення судин</h2><p>Селективна дія світлом для корекції видимих судин і нерівномірного рум’яна.</p><button type="button" class="procedure-book" data-booking="Лазер видалення судин">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="tattoo" data-procedure="Лазер видалення татуювань">
+              <img src="assets/routine-photo-replacement.jpg" alt="Післяпроцедурний догляд передвидаленням татуювання">
+              <div><h2>Лазер видалення татуювань</h2><p>Курсова процедура з поступовим руйнуванням пігменту під контролем спеціаліста.</p><button type="button" class="procedure-book" data-booking="Лазер видалення татуювань">Записатися</button></div>
+            </article>
+            <article class="procedure-item" id="scar" data-procedure="Корекція рубців">
+              <img src="assets/procedure-scar.jpg" alt="Корекція нерівного рельєфу та рубців шкіри">
+              <div><h2>Корекція рубців</h2><p>Комбінована програма лазеру, пілінгів або ін’єкційних методів для вирівнювання рельєфу шкіри.</p><button type="button" class="procedure-book" data-booking="Корекція рубців">Записатися</button></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">ST</span><span>Skin Theory</span></a><p>Наука догляду, яку можна зрозуміти.</p></div><div class="footer-links"><div><strong>Розділи</strong><a href="procedures.html">Процедури</a><a href="education.html">Навчання</a><a href="staff.html">Команда</a></div><div><strong>Контакти</strong><a href="contacts.html">Зв’язатися з нами</a></div></div><div class="footer-bottom"><span>© 2026 Skin Theory</span><a href="#">Privacy</a></div></footer>
+
+  <dialog class="modal booking-modal" id="booking-modal">
+    <button class="modal-close" type="button" aria-label="Закрити">×</button>
+    <p class="eyebrow">Запис на процедуру</p>
+    <h2 id="booking-title">Обрати час</h2>
+    <form class="booking-form">
+      <label>Ім’я<input type="text" name="name" required placeholder="Ваше ім’я"></label>
+      <label>Телефон<input type="tel" name="phone" required placeholder="+380"></label>
+      <label>Бажана дата<input type="date" name="date" required></label>
+      <button class="button button-dark" type="submit">Надіслати заявку</button>
+    </form>
+    <p class="booking-result" aria-live="polite"></p>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

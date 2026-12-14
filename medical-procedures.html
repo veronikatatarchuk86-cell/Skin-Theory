@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Медична дерматологія | Skin Theory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">ST</span><span>Skin Theory</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Відкрити меню"><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav"><a href="catalog.html">Магазин</a><a href="cart.html">Кошик</a><a href="education.html">Навчання</a><a href="about.html">Про нас</a><a href="staff.html">Команда</a><a href="procedures.html" aria-current="page">Запис</a><a href="contacts.html">Контакти</a></nav>
+  </header>
+
+  <main>
+    <nav class="procedure-breadcrumb" aria-label="Хлібні крихти"><a href="index.html">Головна</a><span aria-hidden="true">›</span><a href="procedures.html">Процедури</a><span aria-hidden="true">›</span><span aria-current="page">Медична дерматологія</span></nav>
+    <section class="procedure-page">
+      <h1>Процедури</h1>
+      <p class="procedure-subtitle">Медична дерматологія для діагностики, лікування та контролю станів шкіри</p>
+      <div class="procedure-layout">
+        <aside class="procedure-sidebar">
+          <button type="button" class="procedure-view-all" aria-expanded="true">− Процедури</button>
+          <a class="procedure-category" href="cosmetic-procedures.html">Косметична дерматологія (10) <span>+</span></a>
+          <a class="procedure-category is-active" href="medical-procedures.html">Медична дерматологія (11)</a>
+          <nav class="procedure-list-nav" aria-label="Медичні процедури">
+            <button type="button" data-procedure-link="acne">Акне</button><button type="button" data-procedure-link="alopecia">Алопеція</button><button type="button" data-procedure-link="dermatitis">Дерматит</button><button type="button" data-procedure-link="eczema">Екзема</button><button type="button" data-procedure-link="melasma">Мелазма</button><button type="button" data-procedure-link="rashes">Висипання</button><button type="button" data-procedure-link="psoriasis">Псоріаз</button><button type="button" data-procedure-link="rosacea">Розацеа</button><button type="button" data-procedure-link="nails">Хвороби нігтів</button><button type="button" data-procedure-link="moles">Родимки та новоутворення</button><button type="button" data-procedure-link="warts">Бородавки</button>
+          </nav>
+        </aside>
+
+        <div class="procedure-catalog">
+          <header class="procedure-catalog-heading"><strong>11 процедур</strong><span>Медична дерматологія</span></header>
+          <div class="procedure-items">
+            <article class="procedure-item" id="acne" data-procedure="Консультація при акне"><img src="assets/medical-acne.jpg" alt="Консультація дерматолога при акне"><div><h2>Акне</h2><p>Діагностика типу висипань і розробка плану догляду та лікування з огляду на тяжкість і супутні фактори.</p><button type="button" class="procedure-book" data-booking="Консультація при акне">Записатися</button></div></article>
+            <article class="procedure-item" id="alopecia" data-procedure="Огляд при алопеції"><img src="assets/medical-alopecia.jpg" alt="Огляд шкіри голови при алопеції"><div><h2>Алопеція</h2><p>Оцінка втрати волосся, стану шкіри голови та можливих причин із визначенням наступних досліджень.</p><button type="button" class="procedure-book" data-booking="Огляд при алопеції">Записатися</button></div></article>
+            <article class="procedure-item" id="dermatitis" data-procedure="Консультація при дерматиті"><img src="assets/medical-dermatitis.jpg" alt="Фахівець оглядає дерматит"><div><h2>Дерматит</h2><p>Контактний або атопічний дерматит потребує визначення тригерів і підібраної терапії шкірного бар’єра.</p><button type="button" class="procedure-book" data-booking="Консультація при дерматиті">Записатися</button></div></article>
+            <article class="procedure-item" id="eczema" data-procedure="Консультація при екземі"><img src="assets/medical-eczema.jpg" alt="Консультація з екземи"><div><h2>Екзема</h2><p>Огляд сухості, свербежу й запальних елементів із планом щоденного догляду та контролю загострень.</p><button type="button" class="procedure-book" data-booking="Консультація при екземі">Записатися</button></div></article>
+            <article class="procedure-item" id="melasma" data-procedure="Лікування мелазми"><img src="assets/medical-melasma.jpg" alt="Оцінка пігментних змін при мелазмі"><div><h2>Мелазма</h2><p>Обстеження пігментних змін і розробка схеми сонцезахисту, догляду та професійних процедур.</p><button type="button" class="procedure-book" data-booking="Лікування мелазми">Записатися</button></div></article>
+            <article class="procedure-item" id="rashes" data-procedure="Огляд висипань"><img src="assets/medical-rashes.jpg" alt="Дерматологічний огляд висипань"><div><h2>Висипання</h2><p>Оцінка появи, локалізації та характеру висипання для визначення причини й доцільної терапії.</p><button type="button" class="procedure-book" data-booking="Огляд висипань">Записатися</button></div></article>
+            <article class="procedure-item" id="psoriasis" data-procedure="Консультація при псоріазі"><img src="assets/medical-psoriasis.jpg" alt="Медична консультація при псоріазі"><div><h2>Псоріаз</h2><p>Діагностика та довготривалий план контролю лускатих бляшок із урахуванням поширеності й супутніх змін.</p><button type="button" class="procedure-book" data-booking="Консультація при псоріазі">Записатися</button></div></article>
+            <article class="procedure-item" id="rosacea" data-procedure="Лікування розацеа"><img src="assets/ingredients-feature.jpg" alt="Жінка оглядає стан чутливої шкіри"><div><h2>Розацеа</h2><p>Оцінка рум’яна, судин і запальних елементів із індивідуальним планом тригерів і терапії.</p><button type="button" class="procedure-book" data-booking="Лікування розацеа">Записатися</button></div></article>
+            <article class="procedure-item" id="nails" data-procedure="Огляд хвороб нігтів"><img src="assets/medical-nails.jpg" alt="Огляд змін нігтів"><div><h2>Хвороби нігтів</h2><p>Консультація щодо змін форми, кольору або текстури нігтів і визначення необхідних аналізів.</p><button type="button" class="procedure-book" data-booking="Огляд хвороб нігтів">Записатися</button></div></article>
+            <article class="procedure-item" id="moles" data-procedure="Перевірка родимок"><img src="assets/medical-moles.jpg" alt="Перевірка родимок дерматологом"><div><h2>Родимки та новоутворення</h2><p>Візуальний огляд і дерматоскопія підозрілих змін з рекомендаціями щодо спостереження чи видалення.</p><button type="button" class="procedure-book" data-booking="Перевірка родимок">Записатися</button></div></article>
+            <article class="procedure-item" id="warts" data-procedure="Лікування бородавок"><img src="assets/medical-warts.jpg" alt="Огляд і лікування бородавок"><div><h2>Бородавки</h2><p>Визначення виду утворення й підбір безпечного способу видалення та профілактики рецидиву.</p><button type="button" class="procedure-book" data-booking="Лікування бородавок">Записатися</button></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">ST</span><span>Skin Theory</span></a><p>Наука догляду, яку можна зрозуміти.</p></div><div class="footer-links"><div><strong>Розділи</strong><a href="procedures.html">Процедури</a><a href="education.html">Навчання</a><a href="staff.html">Команда</a></div><div><strong>Контакти</strong><a href="contacts.html">Зв’язатися з нами</a></div></div><div class="footer-bottom"><span>© 2026 Skin Theory</span><a href="#">Privacy</a></div></footer>
+
+  <dialog class="modal booking-modal" id="booking-modal">
+    <button class="modal-close" type="button" aria-label="Закрити">×</button>
+    <p class="eyebrow">Запис на консультацію</p>
+    <h2 id="booking-title">Обрати час</h2>
+    <form class="booking-form">
+      <label>Ім’я<input type="text" name="name" required placeholder="Ваше ім’я"></label>
+      <label>Телефон<input type="tel" name="phone" required placeholder="+380"></label>
+      <label>Бажана дата<input type="date" name="date" required></label>
+      <button class="button button-dark" type="submit">Надіслати заявку</button>
+    </form>
+    <p class="booking-result" aria-live="polite"></p>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

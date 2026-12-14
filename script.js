@@ -136,6 +136,201 @@ document.querySelectorAll("dialog").forEach((dialog) => {
   });
 });
 
+const reviewsGrid = document.querySelector(".reviews-grid");
+const reviewDots = document.querySelectorAll(".reviews-dots button");
+const reviewsSection = document.querySelector(".reviews");
+let reviewsDotIndex = 0;
+let reviewsDotInterval = null;
+const reviewPages = [
+  [
+    ["«Нарешті зрозуміла різницю між типом шкіри та її станом. Рутині стало набагато менше, а шкіра — спокійнішою»", "О.М."],
+    ["«Чудово пояснюють склад і як користуватися активами. Завдяки поступовому введенню шкіра стала набагато спокійнішою»", "Н.С."],
+    ["«Порадили просто й зрозуміло: мінімум засобів, правильний SPF і без агресивного очищення. Результат відчувається»", "І.Д."]
+  ],
+  [
+    ["«Розбір рутині допоміг прибрати зайві засоби. Зараз догляд займе менше пʼяти хвилин і не дратує шкіру»", "А.В."],
+    ["«Дуже корисна інформація про бар’єр: нарешті зрозуміла, чому вологість залежить не лише від крему»", "М.К."],
+    ["«Замовила гель для очищення за рекомендацією й одразу відчула, що він не пересушує шкіру»", "С.П."]
+  ],
+  [
+    ["«Подобається, що тут немає обіцянок миттєвого ефекту. Усе пояснюють чесно й з акцентом на наслідки»", "Л.О."],
+    ["«Змінила сонцезахисний засіб, від якого раніше пекло очі. Пояснення в каталозі були справді влучними»", "К.Р."],
+    ["«Тест про тип шкіри показав неочевидні нюанси. Після зміни рутині менше пекаючого дискомфорту»", "В.Т."]
+  ],
+  [
+    ["«Усе структуровано: від основ до активних інгредієнтів. Зручно повернутись до потрібного розділу»", "Д.Я."],
+    ["«Вже не боюсь ретинолу завдяки зрозумілій інструкції зі поступового введення та спостереженням за реакцією»", "Ю.Б."],
+    ["«Критично ставлюсь до реклами — тут нарешті реальні пояснення, а не модні обіцянки»", "Г.Л."]
+  ],
+  [
+    ["«Розуміння складу стало набагато простішим: тепер не купую засіб лише через красиву упаковку»", "П.А."],
+    ["«Мені допомогли підібрати базову рутину для сухої шкіри без зайвих активів і пересушування»", "Є.М."],
+    ["«Дуже сподобалась перевірка міфів: коротко, зрозуміло і з посиланнями на наукові джерела»", "Т.І."]
+  ]
+];
+
+function renderReviewMarquee() {
+  if (!reviewsGrid) return;
+  const allReviews = reviewPages.flat();
+  const createSet = (isClone) => `
+    <div class="reviews-set"${isClone ? ' aria-hidden="true"' : ""}>
+      ${allReviews.map(([text, author]) => `
+    <article class="review-card">
+      <blockquote>«${text.replace(/[«»]/g, "")}»</blockquote>
+      <div class="review-author"><strong>${author}</strong><span>Google</span></div>
+    </article>
+      `).join("")}
+    </div>
+  `;
+  reviewsGrid.innerHTML = `<div class="reviews-track">${createSet(false)}${createSet(true)}</div>`;
+}
+
+function updateReviewDot(index) {
+  reviewDots.forEach((dot, dotIndex) => {
+    const active = dotIndex === index;
+    dot.classList.toggle("is-active", active);
+    dot.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function startReviewDots() {
+  if (reviewsDotInterval || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  reviewsDotInterval = window.setInterval(() => {
+    reviewsDotIndex = (reviewsDotIndex + 1) % reviewDots.length;
+    updateReviewDot(reviewsDotIndex);
+  }, 5500);
+}
+
+function pauseReviewDots() {
+  window.clearInterval(reviewsDotInterval);
+  reviewsDotInterval = null;
+}
+
+reviewDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    reviewsDotIndex = index;
+    updateReviewDot(index);
+  });
+});
+
+if (reviewsSection) {
+  reviewsGrid?.addEventListener("mouseenter", pauseReviewDots);
+  reviewsGrid?.addEventListener("mouseleave", startReviewDots);
+  reviewsGrid?.addEventListener("focusin", pauseReviewDots);
+  reviewsGrid?.addEventListener("focusout", startReviewDots);
+}
+
+renderReviewMarquee();
+updateReviewDot(0);
+startReviewDots();
+
+document.querySelectorAll("[data-procedure-link]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const target = document.getElementById(link.dataset.procedureLink);
+    target?.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+  });
+});
+
+const procedureViewAll = document.querySelector(".procedure-view-all");
+const procedureListNav = document.querySelector(".procedure-list-nav");
+if (procedureViewAll && procedureListNav) {
+  procedureViewAll.addEventListener("click", () => {
+    const isCollapsed = procedureListNav.hidden;
+    procedureListNav.hidden = !isCollapsed;
+    procedureViewAll.setAttribute("aria-expanded", String(isCollapsed));
+    procedureViewAll.textContent = isCollapsed ? "− Процедури" : "+ Процедури";
+  });
+}
+
+const bookingModal = document.querySelector("#booking-modal");
+const bookingTitle = document.querySelector("#booking-title");
+const bookingForm = document.querySelector(".booking-form");
+const bookingResult = document.querySelector(".booking-result");
+const dateInput = document.querySelector('.booking-form input[type="date"]');
+if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
+
+document.querySelectorAll("[data-booking]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!bookingModal) return;
+    if (bookingTitle) bookingTitle.textContent = button.dataset.booking;
+    if (bookingResult) bookingResult.textContent = "";
+    bookingModal.showModal();
+  });
+});
+
+if (bookingForm) {
+  bookingForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (bookingResult) {
+      const name = new FormData(bookingForm).get("name");
+      bookingResult.textContent = `Дякуємо, ${name}! Заявку прийнято. Ми зв’яжемося з вами для підтвердження часу.`;
+    }
+    bookingForm.reset();
+  });
+}
+
+const staffProfiles = {
+  "olena-marchenko": {
+    name: "Олена Марченко",
+    role: "Керівниця освітнього напряму",
+    image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=88",
+    intro: "Створює освітні матеріали Skin Theory та відповідає за просте й точне пояснення тем догляду за шкірою.",
+    areas: ["Будова та потреби шкіри", "Складові догляду", "Перевірка освітнього контенту"],
+    bio: "Олена понад 8 років працює в освітньому напрямку, пов’язаному зі здоров’ям і доглядом за шкірою. Її головна задача — допомагати читачам відрізняти перевірені факти від міфів і впроваджувати догляд поступово та усвідомлено."
+  },
+  "andrii-savchenko": {
+    name: "Андрій Савченко",
+    role: "Фахівець з добору засобів",
+    image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1000&q=88",
+    intro: "Допомагає структурувати каталог і пояснювати призначення косметичних засобів та їхніх ключових інгредієнтів.",
+    areas: ["Аналіз формул і текстур", "Добір базової рутині", "Описання засобів у каталозі"],
+    bio: "Андрій спеціалізується на практичному порівнянні засобів догляду і читанні складів. Він робить акцент на реальному призначенні формули, сумісності кроків рутині та простому поясненні для користувача."
+  },
+  "mariia-koval": {
+    name: "Марія Коваль",
+    role: "Редакторка освітніх матеріалів",
+    image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=1000&q=88",
+    intro: "Редагує статті та перевіряє послідовність формулювань, щоб кожна тема була зрозумілою і без зайвих обіцянок.",
+    areas: ["Редактура освітнього контенту", "Фактчекінг формулювань", "Структура навчальних матеріалів"],
+    bio: "Марія працює з інформаційними проєктами, пов’язаними з науковими темами. У Skin Theory вона відповідає за ясність тексту, логічну послідовність тем і відсутність маркетингових перебільшень."
+  },
+  "sofiia-lysenko": {
+    name: "Софія Лисенко",
+    role: "Спеціалістка з догляду та рутин",
+    image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=1000&q=88",
+    intro: "Збирає базові доглядові рутині та пояснює, як додавати нові засоби поступово й обачно.",
+    areas: ["Щоденні й вечірні рутини", "Поступове введення активів", "Розбір потреб шкіри"],
+    bio: "Софія створює практичні посібники зі щоденного догляду. Її підхід заснований на простоті рутині, регулярності та уважному спостереженні за реакцією шкіри."
+  }
+};
+
+const staffProfile = document.querySelector("[data-staff-profile]");
+if (staffProfile) {
+  const personKey = new URLSearchParams(window.location.search).get("person");
+  const person = staffProfiles[personKey] || staffProfiles["olena-marchenko"];
+  staffProfile.innerHTML = `
+    <nav class="staff-breadcrumb" aria-label="Хлібні крихти">
+      <a href="index.html">Головна</a><span aria-hidden="true">›</span>
+      <a href="staff.html">Команда</a><span aria-hidden="true">›</span>
+      <span aria-current="page">${person.name}</span>
+    </nav>
+    <article class="staff-profile-layout">
+      <div class="staff-profile-photo"><img src="${person.image}" alt="${person.name}"></div>
+      <div class="staff-profile-copy">
+        <p class="eyebrow">Профіль співробітника</p>
+        <h1>${person.name}</h1>
+        <p class="staff-profile-role">${person.role}</p>
+        <p class="staff-profile-intro">${person.intro}</p>
+        <h2>Напрями роботи</h2>
+        <ul>${person.areas.map((area) => `<li>${area}</li>`).join("")}</ul>
+        <p class="staff-profile-bio">${person.bio}</p>
+        <a class="text-link" href="staff.html"><span>←</span> До команди</a>
+      </div>
+    </article>
+  `;
+  document.title = `${person.name} | Команда Skin Theory`;
+}
+
 const aboutCarousel = document.querySelector("[data-auto-carousel]");
 if (aboutCarousel) {
   const slides = Array.from(aboutCarousel.querySelectorAll("img"));
