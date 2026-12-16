@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <header class="site-header">
@@ -23,6 +23,7 @@
     <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
       <a href="catalog.html" target="_blank" rel="noopener">Магазин</a>
       <a href="cart.html">Кошик</a>
+      <a class="nav-discount" href="discount.html">Знижки</a>
       <a href="education.html">Навчання</a>
       <a href="about.html">Про нас</a>
       <a href="staff.html">Команда</a>
@@ -249,15 +250,24 @@
       <div class="reviews-grid" aria-live="polite">
         <article class="review-card">
           <blockquote>«Нарешті зрозуміла різницю між типом шкіри та її станом. Рутині стало набагато менше, а шкіра — спокійнішою»</blockquote>
-          <div class="review-author"><strong>О.М.</strong><span>Google</span></div>
+          <div class="review-author">
+            <span class="review-avatar" aria-hidden="true"><span>ОМ</span><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="" onerror="this.remove()"></span>
+            <div><strong>Олена Мельник</strong><span>Google</span></div>
+          </div>
         </article>
         <article class="review-card">
           <blockquote>«Чудово пояснюють склад і як користуватися активами. Завдяки поступовому введенню шкіра стала набагато спокійнішою»</blockquote>
-          <div class="review-author"><strong>Н.С.</strong><span>Google</span></div>
+          <div class="review-author">
+            <span class="review-avatar" aria-hidden="true"><span>НС</span><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="" onerror="this.remove()"></span>
+            <div><strong>Наталія Савченко</strong><span>Google</span></div>
+          </div>
         </article>
         <article class="review-card">
           <blockquote>«Порадили просто й зрозуміло: мінімум засобів, правильний SPF і без агресивного очищення. Результат відчувається»</blockquote>
-          <div class="review-author"><strong>І.Д.</strong><span>Google</span></div>
+          <div class="review-author">
+            <span class="review-avatar" aria-hidden="true"><span>ІД</span><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="" onerror="this.remove()"></span>
+            <div><strong>Ігор Дмитренко</strong><span>Google</span></div>
+          </div>
         </article>
       </div>
       <div class="reviews-rating">
@@ -308,6 +318,6 @@
     <p class="modal-copy">Дискомфорт і печіння не є ознакою ефективності. Тривале відчуття може свідчити про подразнення або пошкодження бар’єра.</p>
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
