@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /cart.html
+Disallow: /staff-profile.html
+
+Sitemap: https://veronikatatarchuk86-cell.github.io/Skin-Theory/sitemap.xml
