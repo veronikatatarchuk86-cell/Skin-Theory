@@ -2064,7 +2064,7 @@ h1 em { color: var(--blue); font-style: normal; }
 
 @media (max-width: 900px) {
   .reviews-track {
-    animation-duration: 90s;
+    animation-duration: 120s;
   }
 
   .review-card {
@@ -2126,7 +2126,7 @@ h1 em { color: var(--blue); font-style: normal; }
 
 @media (max-width: 600px) {
   .reviews-track {
-    animation-duration: 150s;
+    animation-duration: 180s;
   }
 
   .discount-hero { grid-template-columns:1fr; }
