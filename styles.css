@@ -2063,6 +2063,10 @@ h1 em { color: var(--blue); font-style: normal; }
 }
 
 @media (max-width: 900px) {
+  .reviews-track {
+    animation-duration: 90s;
+  }
+
   .review-card {
     width: calc((100vw - 10vw - 24px) / 2);
     max-width: none;
@@ -2121,6 +2125,10 @@ h1 em { color: var(--blue); font-style: normal; }
 }
 
 @media (max-width: 600px) {
+  .reviews-track {
+    animation-duration: 150s;
+  }
+
   .discount-hero { grid-template-columns:1fr; }
   .discount-hero-copy { min-height:420px; padding:55px 20px; }
   .discount-hero-copy h1 { font-size:46px; }
